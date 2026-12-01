@@ -19,9 +19,9 @@ jobs:
     env:
       # Same store by default. For a separate dev store, set SHOPIFY_DEV_STORE
       # and the SHOPIFY_DEV_CLI_THEME_TOKEN secret on the "dev" environment.
-      SHOPIFY_FLAG_STORE: ${{ vars.SHOPIFY_DEV_STORE || vars.SHOPIFY_STORE }}
+      SHOPIFY_FLAG_STORE: ${{ vars.SHOPIFY_DEV_STORE || vars.SHOPIFY_STORE || '0f5ded-4.myshopify.com' }}
       SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_DEV_CLI_THEME_TOKEN || secrets.SHOPIFY_CLI_THEME_TOKEN }}
-      DEV_THEME_ID: ${{ vars.SHOPIFY_DEV_THEME_ID }}
+      DEV_THEME_ID: ${{ vars.SHOPIFY_DEV_THEME_ID || '195136749849' }}
     steps:
       - uses: actions/checkout@v4
 

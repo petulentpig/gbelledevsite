@@ -44,11 +44,11 @@ run that caused the problem and push it with the Shopify CLI.
 
 1. In Shopify admin, install the **Theme Access** app and create a password
    for GitHub. It is emailed to the store owner.
-2. In GitHub, Settings, Secrets and variables, Actions:
-   - Secret `SHOPIFY_CLI_THEME_TOKEN`: the Theme Access password.
-   - Variable `SHOPIFY_STORE`: `0f5ded-4.myshopify.com`
-   - Variable `SHOPIFY_PUBLIC_DOMAIN`: `thegypsybelle.com`
-   - Variable `SHOPIFY_DEV_THEME_ID`: `195136749849` (the "Gypsy Belle DEV" theme)
+2. In GitHub, Settings, Secrets and variables, Actions, **Secrets** tab: add
+   `SHOPIFY_CLI_THEME_TOKEN` with the Theme Access password. The store
+   (`0f5ded-4.myshopify.com`) and dev theme id (`195136749849`) are built into
+   the workflows; set the `SHOPIFY_STORE` or `SHOPIFY_DEV_THEME_ID` variables
+   only to override them.
 3. Settings, Environments: create `production` with yourself as a required
    reviewer, and `dev` with no rules.
 4. Settings, Actions, General: allow GitHub Actions to create pull requests.

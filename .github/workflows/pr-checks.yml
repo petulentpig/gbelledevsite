@@ -25,7 +25,7 @@ jobs:
     if: github.base_ref == 'main' && github.head_ref != 'sync/from-live'
     runs-on: ubuntu-latest
     env:
-      SHOPIFY_FLAG_STORE: ${{ vars.SHOPIFY_STORE }}
+      SHOPIFY_FLAG_STORE: ${{ vars.SHOPIFY_STORE || '0f5ded-4.myshopify.com' }}
       SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_CLI_THEME_TOKEN }}
     steps:
       - uses: actions/checkout@v4
