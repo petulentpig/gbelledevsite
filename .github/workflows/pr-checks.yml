@@ -1,0 +1,54 @@
+name: PR checks
+
+on:
+  pull_request:
+    branches: [main, develop]
+    paths: ["theme/**"]
+
+jobs:
+  theme-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install -g @shopify/cli@3
+      - name: Theme Check
+        # Reports problems in the summary. Only errors fail the check.
+        run: shopify theme check --path theme --fail-level error --no-color
+
+  live-drift:
+    # Before promoting to live, make sure nobody changed the live theme in the
+    # Shopify editor since main was last synced. Otherwise the deploy would
+    # overwrite their changes.
+    if: github.base_ref == 'main' && github.head_ref != 'sync/from-live'
+    runs-on: ubuntu-latest
+    env:
+      SHOPIFY_FLAG_STORE: ${{ vars.SHOPIFY_STORE }}
+      SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_CLI_THEME_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.base_ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install -g @shopify/cli@3
+      - name: Compare live theme with main
+        run: |
+          shopify theme pull --live --path live --no-color \
+            --only "templates/*.json" --only "sections/*.json" --only "config/settings_data.json"
+          cd live
+          drift=0
+          for f in $(find . -name '*.json' | sed 's|^\./||'); do
+            if ! cmp -s "$f" "../theme/$f"; then
+              echo "::warning file=theme/$f::Changed on live but not in main"
+              drift=1
+            fi
+          done
+          if [ "$drift" = 1 ]; then
+            echo "::error::The live theme has editor changes that are not in main. Run the 'Sync from live store' workflow, merge its PR, merge main into develop, then update this PR."
+            exit 1
+          fi
+          echo "main matches the live theme."
