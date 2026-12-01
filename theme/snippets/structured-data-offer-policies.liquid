@@ -1,0 +1,51 @@
+{%- comment -%}
+  Shipping + return-policy fields for inclusion inside a schema.org Product Offer.
+  Required by Google for Merchant Listings rich results (`shippingDetails` and
+  `hasMerchantReturnPolicy`).
+
+  Edit the constants below when policy changes — that's enough to keep
+  Search Console / Rich Results Test happy.
+
+  Current shipping values (verified 2026-10-05 from the General delivery profile):
+    Shipping: US only, $8.95 flat (free at $150 or more — handled at checkout, not in schema)
+    Returns:  14 days, customer pays return shipping, store credit OR exchange (no refund)
+{%- endcomment -%}
+,"shippingDetails": {
+  "@type": "OfferShippingDetails",
+  "shippingRate": {
+    "@type": "MonetaryAmount",
+    "value": "8.95",
+    "currency": "USD"
+  },
+  "shippingDestination": {
+    "@type": "DefinedRegion",
+    "addressCountry": "US"
+  },
+  "deliveryTime": {
+    "@type": "ShippingDeliveryTime",
+    "handlingTime": {
+      "@type": "QuantitativeValue",
+      "minValue": 0,
+      "maxValue": 1,
+      "unitCode": "DAY"
+    },
+    "transitTime": {
+      "@type": "QuantitativeValue",
+      "minValue": 3,
+      "maxValue": 7,
+      "unitCode": "DAY"
+    }
+  }
+},
+"hasMerchantReturnPolicy": {
+  "@type": "MerchantReturnPolicy",
+  "applicableCountry": "US",
+  "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+  "merchantReturnDays": 14,
+  "returnMethod": "https://schema.org/ReturnByMail",
+  "returnFees": "https://schema.org/ReturnShippingFees",
+  "refundType": [
+    "https://schema.org/StoreCreditRefund",
+    "https://schema.org/ExchangeRefund"
+  ]
+}
