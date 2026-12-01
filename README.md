@@ -48,7 +48,7 @@ run that caused the problem and push it with the Shopify CLI.
    - Secret `SHOPIFY_CLI_THEME_TOKEN`: the Theme Access password.
    - Variable `SHOPIFY_STORE`: `0f5ded-4.myshopify.com`
    - Variable `SHOPIFY_PUBLIC_DOMAIN`: `thegypsybelle.com`
-   - Variable `SHOPIFY_DEV_THEME_ID`: the numeric id of the dev theme.
+   - Variable `SHOPIFY_DEV_THEME_ID`: `195136749849` (the "Gypsy Belle DEV" theme)
 3. Settings, Environments: create `production` with yourself as a required
    reviewer, and `dev` with no rules.
 4. Settings, Actions, General: allow GitHub Actions to create pull requests.
