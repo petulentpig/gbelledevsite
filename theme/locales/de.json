@@ -314,6 +314,8 @@
     "newsletter_form": {
       "confirmation": "Vielen Dank für Ihr Abonnement!",
       "email_placeholder": "Ihre E-Mail",
+      "first_name_placeholder": "Vorname",
+      "last_name_placeholder": "Nachname",
       "submit": "Abonnieren"
     },
     "pagination": {

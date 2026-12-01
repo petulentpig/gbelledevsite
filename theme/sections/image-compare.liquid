@@ -92,11 +92,10 @@
           >
             {%- if forloop.first -%}
               {% assign placeholder_name = 'collection-1' %}
-              <div class="image-compare__image-before" {{ block.shopify_attributes }}>
             {%- else -%}
               {% assign placeholder_name = 'collection-4' %}
-              <div class="image-compare__image-after" {{ block.shopify_attributes }}>
             {%- endif -%}
+            <div class="image-compare__image-{% if forloop.first %}before{% else %}after{% endif %}" {{ block.shopify_attributes }}>
               {% render 'image',
                 image: block.settings.image,
                 wrapper_class: 'image-compare__image',
