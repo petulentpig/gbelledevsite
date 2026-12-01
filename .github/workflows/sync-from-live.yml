@@ -1,0 +1,67 @@
+# Pulls the live (published) theme from Shopify into theme/ and opens a PR to main.
+# - Run it once by hand to import the current live theme into the repo.
+# - It also runs nightly, so edits made in the Shopify theme editor
+#   (which change JSON files) come back into git instead of being overwritten.
+name: Sync from live store
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 8 * * *" # 08:00 UTC = 3 AM Eastern
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-from-live
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    env:
+      SHOPIFY_FLAG_STORE: ${{ vars.SHOPIFY_STORE }}
+      SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_CLI_THEME_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check Shopify settings
+        run: |
+          if [ -z "$SHOPIFY_FLAG_STORE" ] || [ -z "$SHOPIFY_CLI_THEME_TOKEN" ]; then
+            echo "::error::Add the SHOPIFY_STORE variable and the SHOPIFY_CLI_THEME_TOKEN secret (see README, One-time setup)."
+            exit 1
+          fi
+
+      - name: Install Shopify CLI
+        run: npm install -g @shopify/cli@3
+
+      - name: Pull live theme
+        run: shopify theme pull --live --path theme --no-color
+
+      - name: Open or update sync PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain theme)" ]; then
+            echo "Repo already matches the live theme. Nothing to do."
+            exit 0
+          fi
+          BRANCH=sync/from-live
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add theme
+          git commit -m "Sync theme from live store ($(date -u +%Y-%m-%d))"
+          git push --force origin "$BRANCH"
+          if [ "$(gh pr list --head "$BRANCH" --state open --json number --jq length)" = "0" ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "Sync from live store" \
+              --body "Changes found on the live theme that are not in \`main\` (usually theme editor edits). Merge this before promoting new work, then merge \`main\` back into \`develop\`."
+          fi

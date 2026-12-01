@@ -1,0 +1,55 @@
+# Lower environment: every push to `develop` is deployed to the DEV theme.
+name: Deploy to dev
+
+on:
+  push:
+    branches: [develop]
+    paths: ["theme/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: dev
+    env:
+      # Same store by default. For a separate dev store, set SHOPIFY_DEV_STORE
+      # and the SHOPIFY_DEV_CLI_THEME_TOKEN secret on the "dev" environment.
+      SHOPIFY_FLAG_STORE: ${{ vars.SHOPIFY_DEV_STORE || vars.SHOPIFY_STORE }}
+      SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_DEV_CLI_THEME_TOKEN || secrets.SHOPIFY_CLI_THEME_TOKEN }}
+      DEV_THEME_ID: ${{ vars.SHOPIFY_DEV_THEME_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check Shopify settings
+        run: |
+          if [ -z "$SHOPIFY_FLAG_STORE" ] || [ -z "$SHOPIFY_CLI_THEME_TOKEN" ]; then
+            echo "::error::Add the SHOPIFY_STORE variable and the SHOPIFY_CLI_THEME_TOKEN secret (see README, One-time setup)."
+            exit 1
+          fi
+
+      - name: Install Shopify CLI
+        run: npm install -g @shopify/cli@3
+
+      - name: Check dev theme is configured
+        run: |
+          if [ -z "$DEV_THEME_ID" ]; then
+            echo "::error::Set the SHOPIFY_DEV_THEME_ID repository variable to the dev theme's numeric id."
+            exit 1
+          fi
+
+      - name: Push to dev theme
+        run: shopify theme push --path theme --theme "$DEV_THEME_ID" --no-color
+
+      - name: Preview link
+        run: |
+          echo "### Dev theme updated" >> "$GITHUB_STEP_SUMMARY"
+          echo "Preview: https://${SHOPIFY_FLAG_STORE}/?preview_theme_id=${DEV_THEME_ID}" >> "$GITHUB_STEP_SUMMARY"

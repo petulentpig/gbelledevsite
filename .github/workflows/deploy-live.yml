@@ -1,0 +1,62 @@
+# Upper environment: merging into `main` deploys to the LIVE theme.
+# The "production" GitHub environment should have a required reviewer, so
+# every live deploy waits for a click on "Approve" in the Actions tab.
+name: Deploy to live
+
+on:
+  push:
+    branches: [main]
+    paths: ["theme/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Commits made by the nightly sync came FROM live, so there is nothing to deploy.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      !(contains(github.event.head_commit.message, 'sync/from-live') ||
+        contains(github.event.head_commit.message, 'from live store'))
+    environment:
+      name: production
+      url: https://${{ vars.SHOPIFY_PUBLIC_DOMAIN || vars.SHOPIFY_STORE }}
+    env:
+      SHOPIFY_FLAG_STORE: ${{ vars.SHOPIFY_STORE }}
+      SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_CLI_THEME_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check Shopify settings
+        run: |
+          if [ -z "$SHOPIFY_FLAG_STORE" ] || [ -z "$SHOPIFY_CLI_THEME_TOKEN" ]; then
+            echo "::error::Add the SHOPIFY_STORE variable and the SHOPIFY_CLI_THEME_TOKEN secret (see README, One-time setup)."
+            exit 1
+          fi
+
+      - name: Install Shopify CLI
+        run: npm install -g @shopify/cli@3
+
+      - name: Back up the current live theme
+        run: shopify theme pull --live --path backup --no-color
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-theme-backup-${{ github.run_id }}
+          path: backup
+          retention-days: 90
+
+      - name: Push to live theme
+        # settings_data.json holds the theme editor's global settings (colors,
+        # fonts, logo). It is never overwritten from git; the nightly sync
+        # brings it back into the repo instead.
+        run: |
+          shopify theme push --path theme --live --allow-live --no-color \
+            --ignore "config/settings_data.json"
