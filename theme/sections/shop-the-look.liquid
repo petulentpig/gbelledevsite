@@ -84,10 +84,13 @@
 
         <div class="shop-the-look__footer">
           <div class="shop-the-look__total fs-body-100">
-            <span data-stl-count>{{ item_count }}</span> pieces selected
+            <span data-stl-count>{{ item_count }}</span> <span data-stl-count-label>{% if item_count == 1 %}piece{% else %}pieces{% endif %}</span> selected
           </div>
           <button type="button" class="btn btn--primary shop-the-look__add" data-stl-add>
             <span>{{ section.settings.button_label }}</span>
+            <div class="btn__loading-wrap">
+              <div class="btn__loading-bar"></div>
+            </div>
           </button>
           <p class="shop-the-look__message fs-body-75" data-stl-message role="status" aria-live="polite"></p>
         </div>
@@ -219,8 +222,8 @@
 
       var addButton = root.querySelector('[data-stl-add]');
       var countEl = root.querySelector('[data-stl-count]');
+      var countLabel = root.querySelector('[data-stl-count-label]');
       var message = root.querySelector('[data-stl-message]');
-      var buttonLabel = addButton.textContent.trim();
 
       function rows() {
         return Array.prototype.slice.call(root.querySelectorAll('[data-stl-item]'));
@@ -241,6 +244,7 @@
       function refresh() {
         var count = selectedRows().length;
         countEl.textContent = count;
+        countLabel.textContent = count === 1 ? 'piece' : 'pieces';
         addButton.disabled = count === 0;
       }
 
@@ -310,7 +314,6 @@
           })
           .finally(function () {
             addButton.classList.remove('loading');
-            addButton.querySelector('span').textContent = buttonLabel;
             refresh();
           });
       });
