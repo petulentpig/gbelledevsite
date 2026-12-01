@@ -1,0 +1,73 @@
+{%- comment -%}
+  Site-wide JSON-LD: Organization + WebSite + SearchAction.
+  Rendered once on every page from layout/theme.liquid.
+  Drives Google knowledge-panel logo, brand consolidation, and the
+  sitelinks search box in SERPs.
+{%- endcomment -%}
+
+{%- liquid
+  assign social_keys = 'facebook,instagram,tiktok,twitter,pinterest,youtube,linkedin,snapchat,threads,bluesky' | split: ','
+  assign social_urls = ''
+  for key in social_keys
+    assign setting_key = 'social_' | append: key | append: '_link'
+    assign raw = settings[setting_key] | default: ''
+    assign url = raw | remove_first: '#'
+    if url contains 'http'
+      if social_urls != ''
+        assign social_urls = social_urls | append: '|'
+      endif
+      assign social_urls = social_urls | append: url
+    endif
+  endfor
+  assign social_list = social_urls | split: '|'
+
+  assign org_logo_url = ''
+  if shop.brand.logo
+    assign org_logo_url = shop.brand.logo | image_url: width: 800 | prepend: 'https:'
+  endif
+-%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ shop.url }}#organization",
+      "name": {{ shop.name | json }},
+      "url": "{{ shop.url }}"
+      {%- if org_logo_url != '' -%}
+        ,"logo": {
+          "@type": "ImageObject",
+          "url": "{{ org_logo_url }}"
+        }
+      {%- endif -%}
+      {%- if shop.brand.short_description != blank -%}
+        ,"description": {{ shop.brand.short_description | json }}
+      {%- endif -%}
+      {%- if social_list.size > 0 -%}
+        ,"sameAs": [
+          {%- for url in social_list -%}
+            {{ url | json }}{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ]
+      {%- endif -%}
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ shop.url }}#website",
+      "url": "{{ shop.url }}",
+      "name": {{ shop.name | json }},
+      "publisher": { "@id": "{{ shop.url }}#organization" },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "{{ shop.url }}/search?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}
+</script>

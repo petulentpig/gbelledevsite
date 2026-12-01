@@ -1,0 +1,368 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "scrolling_content": {
+      "type": "scrolling-content",
+      "blocks": {
+        "icon": {
+          "type": "icon",
+          "settings": {
+            "icon": "heart",
+            "icon_width": 50,
+            "icon_width_mobile": 50,
+            "link": ""
+          }
+        },
+        "text_D6waEy": {
+          "type": "text",
+          "settings": {
+            "text": "handpicked with love from florida",
+            "link": ""
+          }
+        },
+        "image": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_size": 200,
+            "image_size_mobile": 200,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "icon",
+        "text_D6waEy",
+        "image"
+      ],
+      "settings": {
+        "font_choice": "ff-heading",
+        "text_font_class": "fs-body-300",
+        "duration": 10,
+        "direction": "reverse",
+        "gap": 25,
+        "padding_top": 14,
+        "padding_bottom": 14,
+        "borders": "top-bottom",
+        "background_color": "#c3e1d4",
+        "text_color": "#000000",
+        "border_color": "#fcfcf9",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-none"
+      }
+    },
+    "slideshow_fnWGMp": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_UzzFNN": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/7_230caae1-a7d9-4102-a11d-28d766cf4697.svg",
+            "image_mobile": "shopify://shop_images/1_f99f7c78-b7e9-41cc-b956-47be76de290f.svg",
+            "focal_point": "image_presentation",
+            "mobile_focal_point": "image_presentation",
+            "media_link": "shopify://collections/new-arrivals",
+            "text_position": "center_center",
+            "text_position_mobile": "center_center",
+            "accent": "",
+            "title": "",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-2",
+            "subheading": "",
+            "subheading_tag": "h2",
+            "subheading_font_class": "fs-heading-5-base",
+            "text": "",
+            "text_font_class": "fs-body-100",
+            "link_1": "",
+            "link_text_1": "",
+            "button_style_1": "btn--primary",
+            "link_2": "",
+            "link_text_2": "",
+            "button_style_2": "btn--primary",
+            "text_color": "#ffffff",
+            "button_background_color": "#ffffff",
+            "button_text_color": "#000000",
+            "color_overlay": "#000000",
+            "color_overlay_gradient": "",
+            "overlay_opacity": 0
+          }
+        },
+        "slide_pnnXTK": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/8_48594e64-900a-4ce9-925d-62223f4a3992.svg",
+            "image_mobile": "shopify://shop_images/2_fae7a628-94bb-40ce-a27b-d2a16c1366f9.svg",
+            "focal_point": "image_presentation",
+            "mobile_focal_point": "image_presentation",
+            "media_link": "shopify://collections/a-very-tgb-christmas",
+            "text_position": "center_center",
+            "text_position_mobile": "center_center",
+            "accent": "",
+            "title": "",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-2",
+            "subheading": "",
+            "subheading_tag": "h2",
+            "subheading_font_class": "fs-heading-5-base",
+            "text": "",
+            "text_font_class": "fs-body-100",
+            "link_1": "",
+            "link_text_1": "",
+            "button_style_1": "btn--primary",
+            "link_2": "",
+            "link_text_2": "",
+            "button_style_2": "btn--primary",
+            "text_color": "#ffffff",
+            "button_background_color": "#ffffff",
+            "button_text_color": "#000000",
+            "color_overlay": "#000000",
+            "color_overlay_gradient": "",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "slide_UzzFNN",
+        "slide_pnnXTK"
+      ],
+      "name": "t:sections.slideshow.presets.name",
+      "settings": {
+        "image_aspect": "original",
+        "desktop_height": 50,
+        "mobile_height": 55,
+        "enable_autoplay": true,
+        "duration_autoplay": 6,
+        "navigation_alignment": "center",
+        "navigation_color_foreground": "#ffffff",
+        "navigation_color_background": "",
+        "navigation_background_opacity": 100,
+        "enable_animation": true,
+        "section_padding": "none"
+      }
+    },
+    "featured_collection_slider_BGGLKf": {
+      "type": "featured-collection-slider",
+      "blocks": {
+        "collection_DX4WXC": {
+          "type": "collection",
+          "settings": {
+            "collection": "new-arrivals",
+            "collection_name": "shop new arrivals",
+            "show_view_all": true
+          }
+        }
+      },
+      "block_order": [
+        "collection_DX4WXC"
+      ],
+      "name": "t:sections.featured_collection_slider.presets.name",
+      "settings": {
+        "heading": "new new new!",
+        "heading_tag": "h2",
+        "subheading": "",
+        "link": "shopify://collections/new-arrivals",
+        "link_text": "",
+        "button_style": "btn--callout",
+        "collection_tabs_mobile_display": "rows",
+        "maximum_products": 8,
+        "columns": "4",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "image_hero_cnPqBa": {
+      "type": "image-hero",
+      "name": "t:sections.image_hero.presets.name",
+      "settings": {
+        "image_aspect": "original",
+        "desktop_height": 100,
+        "mobile_height": 100,
+        "image": "shopify://shop_images/4_3e88513a-24d8-4d44-8431-368893d7f7fa.svg",
+        "image_mobile": "shopify://shop_images/gbelle-home-curvy-banner-optimized-2026-10-05.webp",
+        "focal_point": "image_presentation",
+        "mobile_focal_point": "image_presentation",
+        "media_link": "shopify://collections/curvy",
+        "text_position": "center_center",
+        "text_position_mobile": "center_center",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": true,
+        "section_padding": "section--vertical-padding-none"
+      }
+    },
+    "1751576007a91eb39b": {
+      "type": "apps",
+      "blocks": {
+        "google_reviews_carousel_widget_block_TeUb3Q": {
+          "type": "shopify://apps/google-reviews/blocks/carousel-widget-block/8b378e9e-c56d-47ce-a754-feca5e0caf59",
+          "settings": {
+            "contentIndex": "1",
+            "tag": "",
+            "variant": "carousel",
+            "headerType_rotator": "top",
+            "headerType_carousel": "top",
+            "navigationType": "arrows",
+            "customContentIndex": 31,
+            "font": "default",
+            "themeId": "light",
+            "ratingType": "stars",
+            "emojiType": "0",
+            "cardColor": "#f3f6f9",
+            "starsColor": "#fbb000",
+            "textColor": "#404040",
+            "transparent": 1,
+            "solidShadow": false,
+            "hasShadow": false,
+            "autoscroll": true,
+            "fluidScrolling": false,
+            "delay": 5,
+            "reviewPhotosType_carousel": "small",
+            "reviewPhotosType_rotator": "small",
+            "writeReview": true,
+            "writeReview_rotator": true,
+            "fixedReviewsHeight": false
+          }
+        }
+      },
+      "block_order": [
+        "google_reviews_carousel_widget_block_TeUb3Q"
+      ],
+      "settings": {
+        "heading": "",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "image_hero_bzeREN": {
+      "type": "image-hero",
+      "name": "t:sections.image_hero.presets.name",
+      "settings": {
+        "image_aspect": "original",
+        "desktop_height": 100,
+        "mobile_height": 100,
+        "image": "shopify://shop_images/Beige_and_Green_Floral_Bordered_Twitter_Header_2.svg",
+        "focal_point": "image_presentation",
+        "mobile_focal_point": "image_presentation",
+        "media_link": "",
+        "text_position": "center_center",
+        "text_position_mobile": "center_center",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": false,
+        "section_padding": "section--vertical-padding-none"
+      }
+    },
+    "recently_viewed_products_X9Yncb": {
+      "type": "recently-viewed-products",
+      "name": "t:sections.recently_viewed_products.presets.name",
+      "settings": {
+        "title": "Recently viewed",
+        "heading_tag": "h2",
+        "subheading": "",
+        "maximum_products": 8,
+        "columns": "4",
+        "mobile_columns": "2",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "rich_text_fXj3eQ": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_Yfw6zW": {
+          "type": "heading",
+          "settings": {
+            "title": "Download our Mobile App!",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-2-base"
+          }
+        },
+        "text_aKaazr": {
+          "type": "text",
+          "settings": {
+            "text": "<p><a href=\"https://apps.apple.com/us/app/the-gypsy-belle-boutique/id6740146787\">The Gypsy Belle Boutique on the Apple App Store</a></p>",
+            "text_font_class": "fs-body-100"
+          }
+        },
+        "text_DLyFcm": {
+          "type": "text",
+          "settings": {
+            "text": "<p><a href=\"https://play.google.com/store/apps/details?id=co.app.id_UYGJa2wBhf\" title=\"https://play.google.com/store/apps/details?id=co.app.id_UYGJa2wBhf\">The Gypsy Belle Boutique - Apps on Google Play</a></p>",
+            "text_font_class": "fs-body-100"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Yfw6zW",
+        "text_aKaazr",
+        "text_DLyFcm"
+      ],
+      "custom_css": [],
+      "name": "t:sections.rich_text.presets.name",
+      "settings": {
+        "alignment": "left_left",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom",
+        "content_width": "custom",
+        "custom_content_width": 700
+      }
+    },
+    "image_hero_rKpBF8": {
+      "type": "image-hero",
+      "name": "t:sections.image_hero.presets.name",
+      "settings": {
+        "image_aspect": "original",
+        "desktop_height": 50,
+        "mobile_height": 50,
+        "image": "shopify://shop_images/Beige_and_Green_Floral_Bordered_Twitter_Header_3.svg",
+        "image_mobile": "shopify://shop_images/Beige_and_Green_Floral_Bordered_Twitter_Header_3.svg",
+        "focal_point": "top",
+        "mobile_focal_point": "center",
+        "media_link": "",
+        "text_position": "center_center",
+        "text_position_mobile": "center_center",
+        "text_color": "#ffffff",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": true,
+        "section_padding": "section--vertical-padding-none"
+      }
+    }
+  },
+  "order": [
+    "scrolling_content",
+    "slideshow_fnWGMp",
+    "featured_collection_slider_BGGLKf",
+    "image_hero_cnPqBa",
+    "1751576007a91eb39b",
+    "image_hero_bzeREN",
+    "recently_viewed_products_X9Yncb",
+    "rich_text_fXj3eQ",
+    "image_hero_rKpBF8"
+  ]
+}

@@ -1,0 +1,59 @@
+# robots.txt for The Gypsy Belle Boutique
+# Preserves Shopify's default rules and explicitly welcomes major AI crawlers.
+
+{% for group in robots.default_groups -%}
+  {{ group.user_agent }}
+
+    {%- for rule in group.rules -%}
+        {{ rule }}
+          {%- endfor -%}
+
+            {%- if group.sitemap != blank %}
+                {{ group.sitemap }}
+                  {%- endif %}
+                  {% endfor %}
+
+                  # --- AI crawler allow-list (added for AI search visibility) ---
+
+                  User-agent: GPTBot
+                  Allow: /
+
+                  User-agent: OAI-SearchBot
+                  Allow: /
+
+                  User-agent: ChatGPT-User
+                  Allow: /
+
+                  User-agent: ClaudeBot
+                  Allow: /
+
+                  User-agent: Claude-Web
+                  Allow: /
+
+                  User-agent: anthropic-ai
+                  Allow: /
+
+                  User-agent: PerplexityBot
+                  Allow: /
+
+                  User-agent: Perplexity-User
+                  Allow: /
+
+                  User-agent: Google-Extended
+                  Allow: /
+
+                  User-agent: Applebot-Extended
+                  Allow: /
+
+                  User-agent: CCBot
+                  Allow: /
+
+                  User-agent: Amazonbot
+                  Allow: /
+
+                  User-agent: Meta-ExternalAgent
+                  Allow: /
+
+                  User-agent: Bytespider
+                  Allow: /
+                  

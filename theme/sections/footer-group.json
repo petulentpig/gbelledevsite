@@ -1,0 +1,126 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "t:groups.footer_group.name",
+  "sections": {
+    "multi_column_qVA6ne": {
+      "type": "multi-column",
+      "blocks": {
+        "column_dJQ3UV": {
+          "type": "column",
+          "settings": {
+            "accent": "",
+            "heading": "Contact us",
+            "heading_tag": "h3",
+            "heading_font_class": "fs-heading-4-base",
+            "text": "<p>Let's get in touch! Reach out via phone, email, or come in and see us!</p>",
+            "text_font_class": "fs-body-100",
+            "text_max_width": 100,
+            "link": "shopify://pages/contact-us",
+            "link_text": "learn more here",
+            "button_style": "btn--primary"
+          }
+        },
+        "column_wpwFg6": {
+          "type": "column",
+          "settings": {
+            "accent": "",
+            "heading": "return policy",
+            "heading_tag": "h3",
+            "heading_font_class": "fs-heading-4-base",
+            "text": "<p>We make returns and exchanges easy! Please read our policy through the link!</p>",
+            "text_font_class": "fs-body-100",
+            "text_max_width": 100,
+            "link": "shopify://pages/exchange-policy",
+            "link_text": "learn more here",
+            "button_style": "btn--primary"
+          }
+        },
+        "column_3Agj4x": {
+          "type": "column",
+          "settings": {
+            "accent": "",
+            "heading": "the need to know",
+            "heading_tag": "h3",
+            "heading_font_class": "fs-heading-4-base",
+            "text": "<p>Here is all the info you should know before you shop! </p>",
+            "text_font_class": "fs-body-100",
+            "text_max_width": 100,
+            "link": "shopify://pages/literally-everything-you-need-to-know",
+            "link_text": "learn more here",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "column_dJQ3UV",
+        "column_wpwFg6",
+        "column_3Agj4x"
+      ],
+      "name": "t:sections.multi_column.presets.name",
+      "settings": {
+        "title": "ALL THE THINGS!",
+        "heading_tag": "h2",
+        "heading_font_class": "fs-heading-3-base",
+        "subheading": "<p>Quick spots to get info to answer all your questions!</p>",
+        "heading_alignment": "left",
+        "content_vertical_alignment": "top",
+        "content_background_padding": "medium",
+        "columns": "4",
+        "column_spacing": 28,
+        "row_spacing": 28,
+        "column_alignment": "left",
+        "enable_slider_mobile": false,
+        "columns_mobile": "2",
+        "column_spacing_mobile": 20,
+        "row_spacing_mobile": 20,
+        "column_alignment_mobile": "left",
+        "background_behind_columns": false,
+        "background_color": "#ffffff",
+        "text_color": "#000000",
+        "button_background_color": "#000000",
+        "button_text_color": "#ffffff",
+        "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "links_BrdqaK": {
+          "type": "links",
+          "settings": {
+            "desktop_width": 20,
+            "desktop_padding": 4,
+            "collapse_on_mobile": true,
+            "title": "Links",
+            "show_title_on_desktop": true,
+            "link_list": "footer"
+          }
+        }
+      },
+      "block_order": [
+        "links_BrdqaK"
+      ],
+      "settings": {
+        "enable_locale_selector": true,
+        "enable_country_selector": true,
+        "show_payment_icons": true,
+        "additional_copyright_text": ""
+      }
+    }
+  },
+  "order": [
+    "multi_column_qVA6ne",
+    "footer"
+  ]
+}

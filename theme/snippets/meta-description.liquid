@@ -1,0 +1,19 @@
+{% comment %}
+  - outputs the <meta> tag with the description of the current page or collection
+  Params:
+    - content (string, optional): The content for the <meta> tag. If present, overrides the description for the current page or collection.
+{% endcomment %}
+
+{% assign meta_description_content = content | default: page_description | default: shop.name %}
+{%- comment -%} Strip HTML tags, normalize whitespace, decode common entities so `escape` below doesn't double-encode, cap at 155 chars. {%- endcomment -%}
+{%- assign meta_description_content = meta_description_content | strip_html | newline_to_br | replace: '<br />', ' ' | replace: '<br/>', ' ' | replace: '<br>', ' ' | strip -%}
+{%- comment -%} Run decode twice — some legacy descriptions have double-encoded entities like `&amp;amp;`. {%- endcomment -%}
+{%- assign meta_description_content = meta_description_content | replace: '&amp;', '&' | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&apos;', "'" | replace: '&quot;', '"' | replace: '&lt;', '<' | replace: '&gt;', '>' -%}
+{%- assign meta_description_content = meta_description_content | split: ' ' | join: ' ' | strip -%}
+{%- if meta_description_content.size > 155 -%}
+  {%- assign meta_description_content = meta_description_content | truncate: 155, '…' -%}
+{%- endif -%}
+
+{% if meta_description_content != blank %}
+  <meta name="description" content="{{ meta_description_content | escape }}">
+{% endif %}
