@@ -58,7 +58,7 @@
 
           <ul class="login__links ff-body fs-body-100">
             {% if form.password_needed %}
-              <li><button type="button" class="btn btn--text-link" data-toggle aria-controls="register-form">{{ 'customer.login.forgot_password' | t }}</a></li>
+              <li><button type="button" class="btn btn--text-link" data-toggle aria-controls="register-form">{{ 'customer.login.forgot_password' | t }}</button></li>
             {% endif %}
             <li><a class="link" href="{{ routes.account_register_url }}">{{ 'layout.customer.create_account' | t }}</a></li>
           </ul>

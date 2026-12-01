@@ -670,7 +670,7 @@
           }
         }
       },
-      "name": "Featured collection slider",
+      "name": "Featured slider",
       "presets": {
         "name": "Featured collection slider"
       },
@@ -4030,7 +4030,7 @@
       }
     },
     "shoppable_feature": {
-      "name": "Shoppable image - editorial",
+      "name": "Shoppable editorial",
       "presets": {
         "name": "Shoppable image - editorial"
       },
