@@ -23,9 +23,9 @@ jobs:
         contains(github.event.head_commit.message, 'from live store'))
     environment:
       name: production
-      url: https://${{ vars.SHOPIFY_PUBLIC_DOMAIN || vars.SHOPIFY_STORE }}
+      url: https://${{ vars.SHOPIFY_PUBLIC_DOMAIN || 'thegypsybelle.com' }}
     env:
-      SHOPIFY_FLAG_STORE: ${{ vars.SHOPIFY_STORE }}
+      SHOPIFY_FLAG_STORE: ${{ vars.SHOPIFY_STORE || '0f5ded-4.myshopify.com' }}
       SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_CLI_THEME_TOKEN }}
     steps:
       - uses: actions/checkout@v4
