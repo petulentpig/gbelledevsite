@@ -29,6 +29,13 @@ jobs:
         with:
           node-version: 20
 
+      - name: Check Shopify settings
+        run: |
+          if [ -z "$SHOPIFY_FLAG_STORE" ] || [ -z "$SHOPIFY_CLI_THEME_TOKEN" ]; then
+            echo "::error::Add the SHOPIFY_STORE variable and the SHOPIFY_CLI_THEME_TOKEN secret (see README, One-time setup)."
+            exit 1
+          fi
+
       - name: Install Shopify CLI
         run: npm install -g @shopify/cli@3
 
