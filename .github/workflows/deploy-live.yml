@@ -53,7 +53,9 @@ jobs:
         run: npm install -g @shopify/cli@3
 
       - name: Back up the current live theme
-        run: shopify theme pull --live --path backup --no-color
+        run: |
+          mkdir -p backup
+          shopify theme pull --live --path backup --no-color
 
       - uses: actions/upload-artifact@v4
         with:

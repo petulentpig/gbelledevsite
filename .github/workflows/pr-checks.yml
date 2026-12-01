@@ -56,6 +56,7 @@ jobs:
       - name: Compare live theme with main
         if: steps.imported.outputs.ready == 'true'
         run: |
+          mkdir -p live
           shopify theme pull --live --path live --no-color \
             --only "templates/*.json" --only "sections/*.json" --only "config/settings_data.json"
           cd live
