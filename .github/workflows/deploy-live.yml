@@ -34,6 +34,14 @@ jobs:
         with:
           node-version: 20
 
+      - name: Refuse to deploy an incomplete theme
+        # An empty or partial theme/ folder would delete files on Shopify.
+        run: |
+          if [ ! -f theme/layout/theme.liquid ] || [ ! -f theme/config/settings_schema.json ]; then
+            echo "::error::theme/ does not contain a complete theme yet. Run 'Sync from live store' and merge its PR first."
+            exit 1
+          fi
+
       - name: Check Shopify settings
         run: |
           if [ -z "$SHOPIFY_FLAG_STORE" ] || [ -z "$SHOPIFY_CLI_THEME_TOKEN" ]; then
