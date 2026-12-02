@@ -1,0 +1,411 @@
+{%- comment -%}
+  Shop the Look
+
+  Shows a model photo next to every piece she is wearing. Shoppers pick a size
+  for each piece and add the whole outfit (or just the pieces they want) to the
+  bag in one click.
+
+  Where the pieces come from:
+  * On a product page: the product's "Shop the Look: items in photo" metafield
+    (custom.shop_the_look). The product itself is listed first. The photo is the
+    "Shop the Look: photo" metafield (custom.shop_the_look_image), or the
+    section's photo, or the product's main photo.
+  * Anywhere else (home page, lookbook pages): the photo and products picked in
+    the theme editor.
+  The section hides itself on product pages that have no pieces tagged.
+{%- endcomment -%}
+
+{%- liquid
+  assign look_items = blank
+  assign use_product = false
+
+  if product and product.metafields.custom.shop_the_look.value != blank
+    assign look_items = product.metafields.custom.shop_the_look.value
+    assign use_product = true
+  elsif section.settings.products != blank
+    assign look_items = section.settings.products
+  endif
+
+  assign look_image = section.settings.image
+  if use_product
+    assign look_image = product.metafields.custom.shop_the_look_image.value | default: section.settings.image | default: product.featured_image
+  endif
+
+  assign item_count = look_items.size
+  if use_product and section.settings.include_current_product
+    assign item_count = item_count | plus: 1
+  endif
+-%}
+
+{%- if look_items != blank -%}
+  <div
+    class="shop-the-look section {{ section.settings.section_padding }} shop-the-look--image-{{ section.settings.image_position }}"
+    data-shop-the-look
+    data-section-id="{{ section.id }}"
+  >
+    <div class="section__inner shop-the-look__inner">
+      <div class="shop-the-look__media">
+        {%- if look_image != blank -%}
+          {{
+            look_image
+            | image_url: width: 1600
+            | image_tag:
+              loading: 'lazy',
+              sizes: '(min-width: 960px) 50vw, 100vw',
+              widths: '480, 720, 960, 1200, 1600',
+              class: 'shop-the-look__image',
+              alt: look_image.alt
+          }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'shop-the-look__image shop-the-look__placeholder' }}
+        {%- endif -%}
+      </div>
+
+      <div class="shop-the-look__content">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="shop-the-look__heading ff-heading fs-heading-3-base">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <div class="shop-the-look__subheading fs-body-100 rte">{{ section.settings.subheading }}</div>
+        {%- endif -%}
+
+        <ol class="shop-the-look__list" role="list">
+          {%- assign index = 0 -%}
+          {%- if use_product and section.settings.include_current_product -%}
+            {%- assign index = index | plus: 1 -%}
+            {%- render 'shop-the-look-item', item: product, index: index, is_current: true -%}
+          {%- endif -%}
+          {%- for item in look_items -%}
+            {%- if use_product and item.id == product.id -%}{%- continue -%}{%- endif -%}
+            {%- assign index = index | plus: 1 -%}
+            {%- render 'shop-the-look-item', item: item, index: index, is_current: false -%}
+          {%- endfor -%}
+        </ol>
+
+        <div class="shop-the-look__footer">
+          <div class="shop-the-look__total fs-body-100">
+            <span data-stl-count>{{ item_count }}</span> <span data-stl-count-label>{% if item_count == 1 %}piece{% else %}pieces{% endif %}</span> selected
+          </div>
+          <button type="button" class="btn btn--primary shop-the-look__add" data-stl-add>
+            <span>{{ section.settings.button_label }}</span>
+            <div class="btn__loading-wrap">
+              <div class="btn__loading-bar"></div>
+            </div>
+          </button>
+          <p class="shop-the-look__message fs-body-75" data-stl-message role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    #shopify-section-{{ section.id }} .shop-the-look__inner {
+      display: grid;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      #shopify-section-{{ section.id }} .shop-the-look__inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+      }
+      #shopify-section-{{ section.id }} .shop-the-look--image-right .shop-the-look__media {
+        order: 2;
+      }
+      #shopify-section-{{ section.id }} .shop-the-look__media {
+        position: sticky;
+        top: calc(var(--header-desktop-sticky-height, 0px) + 20px);
+      }
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__image {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__heading {
+      margin: 0 0 8px;
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__subheading {
+      margin-bottom: 16px;
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__item {
+      display: grid;
+      grid-template-columns: auto 80px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__item--sold-out {
+      opacity: 0.55;
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__check {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--color-text);
+      cursor: pointer;
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__number {
+      font-size: 12px;
+      color: var(--color-text-meta, var(--color-text));
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__thumb img {
+      display: block;
+      width: 80px;
+      height: 100px;
+      object-fit: cover;
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__title {
+      color: var(--color-text);
+      text-decoration: none;
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__title:hover {
+      text-decoration: underline;
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__badge {
+      align-self: flex-start;
+      padding: 2px 8px;
+      background: var(--color-background-meta);
+      color: var(--color-text-meta, var(--color-text));
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__select {
+      max-width: 220px;
+      padding: 8px 10px;
+      border: 1px solid var(--color-border-input, var(--color-border));
+      background: var(--color-background);
+      color: var(--color-text);
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__select.is-missing {
+      border-color: var(--color-text-error, #c00);
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__add[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__message:empty {
+      display: none;
+    }
+    #shopify-section-{{ section.id }} .shop-the-look__message.is-error {
+      color: var(--color-text-error, #c00);
+    }
+  </style>
+
+  <script>
+    (function () {
+      var root = document.querySelector('#shopify-section-{{ section.id }} [data-shop-the-look]');
+      if (!root || root.dataset.stlReady) return;
+      root.dataset.stlReady = 'true';
+
+      var addButton = root.querySelector('[data-stl-add]');
+      var countEl = root.querySelector('[data-stl-count]');
+      var countLabel = root.querySelector('[data-stl-count-label]');
+      var message = root.querySelector('[data-stl-message]');
+
+      function rows() {
+        return Array.prototype.slice.call(root.querySelectorAll('[data-stl-item]'));
+      }
+
+      function selectedRows() {
+        return rows().filter(function (row) {
+          var check = row.querySelector('[data-stl-check]');
+          return check && check.checked && !check.disabled;
+        });
+      }
+
+      function setMessage(text, isError) {
+        message.textContent = text || '';
+        message.classList.toggle('is-error', !!isError);
+      }
+
+      function refresh() {
+        var count = selectedRows().length;
+        countEl.textContent = count;
+        countLabel.textContent = count === 1 ? 'piece' : 'pieces';
+        addButton.disabled = count === 0;
+      }
+
+      root.addEventListener('change', function (event) {
+        var target = event.target;
+        if (target.matches('[data-stl-variant]')) {
+          target.classList.remove('is-missing');
+          var option = target.options && target.options[target.selectedIndex];
+          var priceEl = target.closest('[data-stl-item]').querySelector('[data-stl-price]');
+          if (option && option.dataset.priceFormatted && priceEl) {
+            priceEl.textContent = option.dataset.priceFormatted;
+          }
+          var check = target.closest('[data-stl-item]').querySelector('[data-stl-check]');
+          if (check && target.value) check.checked = true;
+        }
+        setMessage('');
+        refresh();
+      });
+
+      addButton.addEventListener('click', function () {
+        var items = [];
+        var missing = [];
+        selectedRows().forEach(function (row) {
+          var input = row.querySelector('[data-stl-variant]');
+          if (!input || !input.value) {
+            if (input) input.classList.add('is-missing');
+            missing.push(input);
+            return;
+          }
+          items.push({ id: Number(input.value), quantity: 1 });
+        });
+
+        if (missing.length) {
+          setMessage('Please choose a size for each piece you selected, or untick the ones you do not want.', true);
+          if (missing[0]) missing[0].focus();
+          return;
+        }
+        if (!items.length) return;
+
+        addButton.disabled = true;
+        addButton.classList.add('loading');
+        setMessage('');
+
+        fetch(window.Shopify && Shopify.routes ? Shopify.routes.root + 'cart/add.js' : '/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ items: items })
+        })
+          .then(function (response) {
+            return response.json().then(function (data) {
+              if (!response.ok) throw new Error(data.description || data.message || 'Could not add to bag.');
+              return data;
+            });
+          })
+          .then(function () {
+            setMessage(items.length === 1 ? 'Added 1 piece to your bag.' : 'Added ' + items.length + ' pieces to your bag.');
+            // Tells the theme to refresh the cart count and the slide-out cart.
+            document.dispatchEvent(new CustomEvent('apps:product-added-to-cart'));
+            var quickCart = document.querySelector('.quick-cart');
+            var cartIcon = document.querySelector('[data-js-cart-icon]');
+            if (quickCart && cartIcon) {
+              setTimeout(function () { cartIcon.click(); }, 400);
+            }
+          })
+          .catch(function (error) {
+            setMessage(error.message, true);
+          })
+          .finally(function () {
+            addButton.classList.remove('loading');
+            refresh();
+          });
+      });
+
+      refresh();
+    })();
+  </script>
+{%- elsif request.design_mode -%}
+  <div class="section section--vertical-padding-top-bottom">
+    <div class="section__inner fs-body-100" style="text-align: center; padding: 24px; border: 1px dashed var(--color-border);">
+      Shop the Look: no pieces to show yet. On a product, fill in the "Shop the Look: items in photo" metafield. On other pages, pick products in this section's settings.
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Shop the Look",
+  "tag": "section",
+  "class": "shopify-section--shop-the-look",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "On product pages, the pieces come from the product's \"Shop the Look: items in photo\" metafield. The section hides itself on products without it."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop the Look"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Text",
+      "default": "<p>Everything she's wearing. Pick your sizes and add the whole outfit to your bag.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Add selected to bag"
+    },
+    {
+      "type": "checkbox",
+      "id": "include_current_product",
+      "label": "On product pages, list the current product first",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo",
+      "info": "Used on pages without a product, or when a product has no \"Shop the Look: photo\"."
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Products in the photo",
+      "limit": 12,
+      "info": "Used on pages without a product (home page, lookbooks)."
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Photo position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "section_padding",
+      "label": "Section padding",
+      "options": [
+        { "value": "section--vertical-padding-top-bottom", "label": "Top and bottom" },
+        { "value": "section--vertical-padding-top-only", "label": "Top only" },
+        { "value": "section--vertical-padding-bottom-only", "label": "Bottom only" },
+        { "value": "section--vertical-padding-none", "label": "None" }
+      ],
+      "default": "section--vertical-padding-top-bottom"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop the Look"
+    }
+  ]
+}
+{% endschema %}

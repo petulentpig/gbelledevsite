@@ -1,0 +1,75 @@
+{%- comment -%}
+  One row in the "Shop the Look" list.
+
+  Pass in:
+  * item - the product to show
+  * index - its number in the look (1, 2, 3...)
+  * is_current - true when this is the product the shopper is already viewing
+{%- endcomment -%}
+
+{%- liquid
+  assign first_available = item.selected_or_first_available_variant
+  assign option_label = item.options | join: ' / '
+-%}
+
+<li
+  class="shop-the-look__item{% unless item.available %} shop-the-look__item--sold-out{% endunless %}"
+  data-stl-item
+>
+  <label class="shop-the-look__check">
+    <input
+      type="checkbox"
+      data-stl-check
+      {% if item.available %}checked{% else %}disabled{% endif %}
+      aria-label="Include {{ item.title | escape }}"
+    >
+    <span class="shop-the-look__number" aria-hidden="true">{{ index }}</span>
+  </label>
+
+  <a class="shop-the-look__thumb" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+    {%- if item.featured_media -%}
+      {{
+        item.featured_media
+        | image_url: width: 240
+        | image_tag: loading: 'lazy', sizes: '96px', widths: '120, 240', alt: item.featured_media.alt
+      }}
+    {%- endif -%}
+  </a>
+
+  <div class="shop-the-look__info">
+    <a class="shop-the-look__title fs-body-100" href="{{ item.url }}">{{ item.title }}</a>
+    {%- if is_current -%}
+      <span class="shop-the-look__badge fs-body-50">Viewing now</span>
+    {%- endif -%}
+
+    <div class="shop-the-look__price fs-body-100" data-stl-price>
+      {%- if item.price_varies -%}
+        {{ item.price_min | money }} – {{ item.price_max | money }}
+      {%- else -%}
+        {{ item.price | money }}
+      {%- endif -%}
+    </div>
+
+    {%- if item.available -%}
+      {%- if item.has_only_default_variant -%}
+        <input type="hidden" data-stl-variant value="{{ first_available.id }}" data-price="{{ first_available.price }}">
+      {%- else -%}
+        <select class="shop-the-look__select fs-body-75" data-stl-variant aria-label="{{ option_label | escape }} for {{ item.title | escape }}">
+          <option value="" data-price="">Select {{ option_label | downcase }}</option>
+          {%- for variant in item.variants -%}
+            <option
+              value="{{ variant.id }}"
+              data-price="{{ variant.price }}"
+              data-price-formatted="{{ variant.price | money | escape }}"
+              {% unless variant.available %}disabled{% endunless %}
+            >
+              {{ variant.title }}{% unless variant.available %} (sold out){% endunless %}
+            </option>
+          {%- endfor -%}
+        </select>
+      {%- endif -%}
+    {%- else -%}
+      <span class="shop-the-look__sold-out fs-body-75">Sold out</span>
+    {%- endif -%}
+  </div>
+</li>

@@ -172,10 +172,23 @@
         "divider_style": "none",
         "section_padding": "section--vertical-padding-top-bottom"
       }
+    },
+    "shop_the_look": {
+      "type": "shop-the-look",
+      "settings": {
+        "heading": "Shop the Look",
+        "subheading": "<p>Everything she's wearing. Pick your sizes and add the whole outfit to your bag.</p>",
+        "button_label": "Add selected to bag",
+        "include_current_product": true,
+        "products": [],
+        "image_position": "left",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
     }
   },
   "order": [
     "main",
+    "shop_the_look",
     "product_tabs",
     "recommendations"
   ]
