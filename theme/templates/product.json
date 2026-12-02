@@ -176,7 +176,7 @@
     "shop_the_look": {
       "type": "shop-the-look",
       "settings": {
-        "heading": "Shop the look",
+        "heading": "Shop the Look",
         "subheading": "<p>Everything she's wearing. Pick your sizes and add the whole outfit to your bag.</p>",
         "button_label": "Add selected to bag",
         "include_current_product": true,
